@@ -15,6 +15,7 @@ try {
 
     // Nonaktifkan Foreign Key Checks sementara
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
+    $pdo->exec("SET sql_mode = ''");
 
     echo "Memulai migrasi tabel students...\n";
     $pdo->exec("TRUNCATE TABLE `$targetDb`.`students`");
@@ -46,6 +47,7 @@ try {
             `city_id_current`,
             `address_current`,
             `postal_code_current`,
+            `list_files`,
             `note`,
             `gender`,
             `religion`,
@@ -68,10 +70,12 @@ try {
             `alamat_usaha_sponsor`,
             `email_sponsor`,
             `hubungan_sponsor`,
+            `source`,
             `status_siswa`,
             `keterangan_status`,
             `payment_completion_status`,
             `is_new_student`,
+            `deadline_document`,
             `created_at`,
             `updated_at`,
             `deleted_at`
@@ -101,6 +105,7 @@ try {
             s.`city_id_current`,
             s.`address_current`,
             s.`postal_code_current`,
+            s.`list_files`,
             s.`note`,
             s.`gender`,
             s.`religion`,
@@ -123,10 +128,12 @@ try {
             s.`alamat_usaha_sponsor`,
             s.`email_sponsor`,
             s.`hubungan_sponsor`,
+            s.`source`,
             s.`status_siswa`,
             s.`keterangan_status`,
             s.`payment_completion_status`,
             COALESCE(s.`is_new_student`, 1),
+            NULLIF(s.`deadline_document`, '0000-00-00'),
             s.`created_at`,
             s.`updated_at`,
             s.`deleted_at`

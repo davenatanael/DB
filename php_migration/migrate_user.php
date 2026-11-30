@@ -66,6 +66,7 @@ try {
                 WHEN 6 THEN 7 -- School -> School
                 WHEN 7 THEN 9 -- Student -> Student
                 WHEN 9 THEN 3 -- Korwil -> Korwil
+                WHEN 10 THEN 1 -- Superadmin (10) -> Superadmin (1)
                 ELSE 9
             END AS `role_id`,
             NULL AS `bank_accounts_id`,

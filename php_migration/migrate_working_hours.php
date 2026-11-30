@@ -45,9 +45,15 @@ try {
             `break_end` time DEFAULT NULL,
             `created_at` timestamp NULL DEFAULT NULL,
             `updated_at` timestamp NULL DEFAULT NULL,
+            `deleted_at` timestamp NULL DEFAULT NULL,
             PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
+
+    $checkDeletedAt = (bool) $pdo->query("SHOW COLUMNS FROM `$targetDb`.`working_hours` LIKE 'deleted_at'")->fetchColumn();
+    if (!$checkDeletedAt) {
+        $pdo->exec("ALTER TABLE `$targetDb`.`working_hours` ADD COLUMN `deleted_at` timestamp NULL DEFAULT NULL AFTER `updated_at`");
+    }
 
     // 2. Kosongkan tabel target
     $pdo->exec("TRUNCATE TABLE `$targetDb`.`working_hours`");

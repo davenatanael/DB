@@ -1,0 +1,22 @@
+# Archive & compressed files
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+
+# Database dumps & compressed exports
+*.sql.zip
+*.sql.gz
+*.sql.rar
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
